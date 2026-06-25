@@ -88,15 +88,15 @@ The model is evaluated using:
 
 ---
 
-## 👤 Author
+## Author
 
-*Melih Güldogdu
-*Mohammadi Maisam
-*Murtezani Adis
+* Melih Güldogdu
+* Mohammadi Maisam
+* Murtezani Adis
 Computer Science Students
 
 ---
 
-## 📜 License
+## License
 
 This project is intended for educational purposes.

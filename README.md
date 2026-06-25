@@ -90,9 +90,9 @@ The model is evaluated using:
 
 ## 👤 Author
 
-Melih Güldogdu
-Mohammadi Maisam
-Murtezani Adis
+*Melih Güldogdu
+*Mohammadi Maisam
+*Murtezani Adis
 Computer Science Students
 
 ---

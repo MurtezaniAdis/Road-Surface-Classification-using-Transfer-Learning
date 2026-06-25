@@ -90,7 +90,7 @@ The model is evaluated using:
 
 ## Author
 
-* Melih Güldogdu
+* Güldogdu Melih
 * Mohammadi Maisam
 * Murtezani Adis
 

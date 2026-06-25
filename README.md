@@ -93,7 +93,6 @@ The model is evaluated using:
 * Melih Güldogdu
 * Mohammadi Maisam
 * Murtezani Adis
-Computer Science Students
 
 ---
 

@@ -1,101 +1,65 @@
 # Road Surface Classification using Transfer Learning
 
-This project focuses on classifying road surface conditions using deep learning and transfer learning techniques. The goal is to distinguish between different road surface types (e.g., asphalt, gravel, wet road, damaged road) based on image data.
-
----
-
-## Project Overview
-
-Road surface classification is an important task in autonomous driving and intelligent transportation systems. This project applies **Convolutional Neural Networks (CNNs)** with **transfer learning** to improve classification performance while reducing training time and data requirements.
-
----
-
-## Approach
-
-The project uses a transfer learning pipeline:
-
-* Pretrained CNN models (e.g., ResNet-18 / InceptionV3)
-* Fine-tuning on a custom road surface dataset
-* Image preprocessing and augmentation
-* Training and evaluation using accuracy and loss metrics
-
----
-
-## Dataset
-
-The dataset is **not included in this repository** due to size constraints.
-
-You can download the dataset from kaggle or from the direct homepage: https://www.kaggle.com/datasets/cristvollerei/rscd-dataset-1million/data
-
-
-### Setup:
-
-1. Download the dataset
-2. Place it in the `data/` directory
-3. Ensure the following structure:
-
-   ```
-   data/train/class_name/
-   data/val/class_name/
-   data/test/class_name/
-   ```
-4. Depending on your structure you will have to change the paths inside the notebook.
-5. To make it easier use google colab and google drive
-
----
-
-## Requirements
-
-Install dependencies:
-
-```bash
-pip install tensorflow keras numpy matplotlib scikit-learn
-```
-
-If using Jupyter:
-
-```bash
-pip install notebook
-```
-
----
-
-## How to Run
-
-1. On google colab: open notebook with colaborator
-2. pick the free T4 GPU
-3. Run program
-
----
+A PyTorch project that compares pretrained and from-scratch convolutional neural networks for 27 road-surface classes.
+The notebook evaluates a 200-image-per-class test subset and includes training, validation, metrics, and feature-visualization workflows.
 
 ## Results
 
-The model is evaluated using:
+Test subset: 27 classes, 200 images per class.
 
-* Accuracy
-* Loss curves
-* Confusion matrix
-* Sample predictions
+| Model | Test accuracy |
+|---|---:|
+| InceptionV3 (pretrained) | 70.1% |
+| ResNet-18 (pretrained) | 68.3% |
+| Deep CNN from scratch | 36.0% |
+| Basic CNN from scratch | 30.8% |
 
----
+Random guessing across 27 classes is about 3.7%.
 
-## Techniques Used
+## Approach
 
-* Transfer Learning
-* Data Augmentation
-* CNN Feature Extraction
-* Fine-Tuning Pretrained Models
+- PyTorch, with ResNet-18 and InceptionV3 pretrained on ImageNet
+- Basic and deep CNN variants trained from scratch
+- 1,000 training images sampled per class
+- Resize, horizontal flip, rotation, color jitter, tensor conversion, and ImageNet normalization
+- 10 training epochs
 
----
+## My Contribution
 
-## Author
+**My contribution:** Data augmentation and analysis of the experimental results. I also worked with the transfer-learning models and implemented both CNN architectures trained from scratch.
 
-* Güldogdu Melih
-* Mohammadi Maisam
-* Murtezani Adis
+Team: Güldogdu Melih, Mohammadi Maisam, Murtezani Adis.
 
----
+## Dataset and Setup
 
-## License
+Dataset: [RSCD Dataset on Kaggle](https://www.kaggle.com/datasets/cristvollerei/rscd-dataset-1million/data)
 
-This project is intended for educational purposes.
+The notebook expects this structure in Google Drive:
+
+```text
+MyDrive/
+└── Straßenerkennung/
+    ├── data/
+    │   ├── train/          # class-name subfolders
+    │   ├── vali_20k/       # flat validation images
+    │   └── test_50k/       # flat test images
+    └── checkpoints/
+```
+
+## Run in Google Colab
+
+1. Upload `notebook/colab_RSCD.ipynb` to Colab and select a GPU runtime.
+2. Download the Kaggle dataset and place `train`, `vali_20k`, and `test_50k` under `MyDrive/Straßenerkennung/data/`.
+3. Run the notebook. It mounts Google Drive and uses the folder paths above.
+
+Colab dependencies used by the notebook:
+
+```python
+!pip install tqdm matplotlib pillow timm -q
+```
+
+PyTorch, torchvision, NumPy, scikit-learn, and seaborn are imported by the notebook; Colab provides or supports them through its standard environment.
+
+## Report
+
+- [Project report](docs/Report.pdf)
